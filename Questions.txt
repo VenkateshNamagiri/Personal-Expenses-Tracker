@@ -1,0 +1,36 @@
+1.What is a foreign key and what does ON DELETE CASCADE do in your expenses table?
+
+A foreign key is a column or group of columns in a table which references the primary 
+key of another table. It means that it builds a relationship between tables.
+
+ON DELETE CASCADE will deletes the child rows when a parent row is deleted from a 
+database.
+
+2.How does your backend make sure User A cannot see User B's expenses?
+
+Generally backend prevents the users from seeing the other users expenses through 
+authentication and database access controls.
+
+The common approach is as follows: 
+
+* By authenticating the user.
+* Identifying the user requests. 
+* By storing the ownership in the database
+* By checking the ownerships of updates and deletions.
+* 
+
+3.What SQL query did you use for the category summary on the dashboard? Write it out.
+
+    SELECT category, SUM(amount) AS total FROM expenses
+            WHERE user_id = %s
+            GROUP BY category
+
+
+4.What was the hardest part of this task and how did you solve it?
+
+The hardest part of this task for me is connecting the database to the backend programm
+app.py to store the user data safely in the expenses and users tables of the expenses tracker 
+database. 
+
+I have solved it by checking the host details properly given or not and by connecting the 
+flask server to the database by running the backend programm through database connector.
